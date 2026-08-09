@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alvis Store — Contoh Website dengan Ikon Animasi</title>
+    <meta name="description" content="Contoh halaman yang menampilkan ikon SVG animasi dan favicon SVG." />
+    <!-- Favicon SVG (bisa dibuka langsung di browser modern) -->
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+    <style>
+      :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8}
+      html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071024 0%,#07183a 100%);color:#e6eef8}
+      .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+      .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:28px;border-radius:14px;backdrop-filter:blur(6px);display:flex;gap:24px;align-items:center;max-width:900px}
+      .brand{display:flex;flex-direction:column;gap:8px}
+      h1{font-size:1.6rem;margin:0}
+      p{margin:0;color:var(--muted)}
+      /* tampilkan ikon lebih besar di halaman */
+      .icon-wrap{width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+      svg#alvis-icon{width:96px;height:96px;display:block}
+      /* animasi rotasi lembut */
+      @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+      svg.spin { animation: spin 6s linear infinite; transform-origin:50% 50%; }
+      .actions{margin-top:12px}
+      a.button{display:inline-block;padding:8px 12px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021427;border-radius:8px;text-decoration:none;font-weight:600}
+      footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+      pre.snip{background:#071226;color:#cfeff8;padding:8px;border-radius:6px;overflow:auto}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <div class="icon-wrap">
+          <!-- Inline SVG sama dengan assets/icon.svg; tambahkan class spin untuk animasi -->
+          <svg id="alvis-icon" class="spin" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="10" fill="#07183a" />
+            <g id="shapes" transform="translate(12,12)">
+              <rect x="0" y="0" width="40" height="40" rx="8" fill="#07263a" />
+              <g transform="translate(20,20)">
+                <circle cx="0" cy="0" r="12" fill="#06b6d4" opacity="0.95"></circle>
+                <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#7c3aed" transform="rotate(45)"></rect>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="brand">
+          <h1>Alvis Store — Ikon Animasi</h1>
+          <p>Contoh halaman yang menampilkan ikon SVG animasi. Ikon juga diset sebagai favicon (assets/icon.svg).</p>
+          <div class="actions">
+            <a class="button" href="#try">Lihat animasi</a>
+          </div>
+          <footer>
+            Untuk menggunakan ikon di proyek Anda: taruh file assets/icon.svg di server dan tambahkan
+            <pre class="snip"><code>&lt;link rel="icon" href="/assets/icon.svg" type="image/svg+xml"&gt;</code></pre>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
