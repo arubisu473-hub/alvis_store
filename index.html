@@ -406,6 +406,71 @@
             cursor: pointer;
         }
 
+        /* ===== INFO SECTION ===== */
+        .info-section {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.6) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 60px 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(26, 31, 58, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .info-card li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
         /* ===== CONTACT SECTION ===== */
         .contact {
             background: linear-gradient(135deg, rgba(26, 31, 58, 0.6) 0%, rgba(124, 58, 237, 0.1) 100%);
@@ -570,6 +635,11 @@
             .btn {
                 width: 100%;
             }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
         }
     </style>
 </head>
@@ -594,11 +664,12 @@
                 <li><a href="#home" class="nav-link active">Beranda</a></li>
                 <li><a href="#products" class="nav-link">Produk</a></li>
                 <li><a href="#promo" class="nav-link">Promo</a></li>
+                <li><a href="#info" class="nav-link">Info</a></li>
                 <li><a href="#contact" class="nav-link">Hubungi</a></li>
             </ul>
         </nav>
         <div class="nav-buttons">
-            <button class="btn btn-secondary">Masuk</button>
+            <button class="btn btn-secondary" onclick="scrollToSection('info')">Info Lainnya</button>
             <button class="btn btn-primary">Daftar</button>
         </div>
     </header>
@@ -743,6 +814,100 @@
             </div>
         </section>
 
+        <!-- INFO SECTION -->
+        <section id="info">
+            <div class="section-header">
+                <div class="section-tag">Informasi Penting</div>
+                <h2 class="section-title">Info & Ketentuan Belanja</h2>
+                <p class="section-desc">Pelajari kebijakan, prosedur, dan jaminan kami untuk pengalaman belanja terbaik</p>
+            </div>
+
+            <div class="info-section">
+                <div class="info-grid">
+                    <!-- Kebijakan Penjualan -->
+                    <div class="info-card">
+                        <h3>📋 Kebijakan Penjualan</h3>
+                        <ul>
+                            <li>Semua produk dijamin keasliannya</li>
+                            <li>Harga yang tertera sudah final</li>
+                            <li>Stok terbatas, pesan sekarang</li>
+                            <li>Konfirmasi pesanan via chat/WA</li>
+                            <li>Proses cepat dalam 1-2 jam</li>
+                        </ul>
+                    </div>
+
+                    <!-- Metode Pembayaran -->
+                    <div class="info-card">
+                        <h3>💳 Metode Pembayaran</h3>
+                        <ul>
+                            <li>Transfer Bank (BCA, BRI, Mandiri)</li>
+                            <li>E-wallet (GCash, GoPay, OVO)</li>
+                            <li>Dana dan Linkaja</li>
+                            <li>Cicilan 0% (produk tertentu)</li>
+                            <li>Pembayaran via aplikasi chat</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pengiriman & Pengambilan -->
+                    <div class="info-card">
+                        <h3>🚚 Pengiriman & Pengambilan</h3>
+                        <ul>
+                            <li>Pengiriman ke seluruh Indonesia</li>
+                            <li>Gratis ongkir minimal Rp 100K</li>
+                            <li>Pengambilan langsung tersedia</li>
+                            <li>Estimasi 1-3 hari kerja</li>
+                            <li>Asuransi pengiriman gratis</li>
+                        </ul>
+                    </div>
+
+                    <!-- Jaminan & Garansi -->
+                    <div class="info-card">
+                        <h3>✅ Jaminan & Garansi</h3>
+                        <ul>
+                            <li>Uang kembali 100% jika rusak</li>
+                            <li>Barang sesuai deskripsi dijamin</li>
+                            <li>Garansi sesuai produk asli</li>
+                            <li>Layanan purna jual 24/7</li>
+                            <li>Support langsung via chat/WA</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kebijakan Retur & Refund -->
+                    <div class="info-card">
+                        <h3>🔄 Retur & Refund</h3>
+                        <ul>
+                            <li>Retur gratis dalam 7 hari</li>
+                            <li>Syarat: barang belum digunakan</li>
+                            <li>Refund maksimal 14 hari kerja</li>
+                            <li>Klaim harus disertai bukti</li>
+                            <li>Biaya retur ditanggung pembeli</li>
+                        </ul>
+                    </div>
+
+                    <!-- Keamanan & Privasi -->
+                    <div class="info-card">
+                        <h3>🔒 Keamanan & Privasi</h3>
+                        <ul>
+                            <li>Data pribadi dijaga keamanannya</li>
+                            <li>Sistem enkripsi untuk transaksi</li>
+                            <li>Tidak membagikan data ke pihak 3</li>
+                            <li>Verifikasi pembeli sebelum pengiriman</li>
+                            <li>Laporan transaksi transparan</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: rgba(0, 217, 255, 0.1); border: 1px solid rgba(0, 217, 255, 0.3); border-radius: 12px; padding: 30px; margin-top: 40px; text-align: center;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">❓ Punya Pertanyaan?</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Tim customer service kami siap membantu Anda 24/7. Hubungi kami melalui berbagai channel yang tersedia.</p>
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="scrollToSection('contact')">Hubungi Kami</button>
+                        <button class="btn btn-secondary" onclick="contactUs('Pertanyaan Umum')">Chat via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CONTACT SECTION -->
         <section id="contact">
             <div class="contact">
@@ -789,9 +954,9 @@
             <div class="footer-section">
                 <h3>Dukungan</h3>
                 <ul>
+                    <li><a href="#info">Info Belanja</a></li>
                     <li><a href="#contact">Hubungi Kami</a></li>
                     <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#shipping">Pengiriman</a></li>
                 </ul>
             </div>
             <div class="footer-section">
