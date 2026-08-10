@@ -1,60 +1,753 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Alvis Store — Contoh Website dengan Ikon Animasi</title>
-    <meta name="description" content="Contoh halaman yang menampilkan ikon SVG animasi dan favicon SVG." />
-    <!-- Favicon SVG (bisa dibuka langsung di browser modern) -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALVIS Store — Gaming Shop</title>
+    <meta name="description" content="ALVIS Store - Toko gaming terpercaya dengan koleksi terlengkap dan harga terbaik.">
     <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
     <style>
-      :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8}
-      html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071024 0%,#07183a 100%);color:#e6eef8}
-      .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
-      .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:28px;border-radius:14px;backdrop-filter:blur(6px);display:flex;gap:24px;align-items:center;max-width:900px}
-      .brand{display:flex;flex-direction:column;gap:8px}
-      h1{font-size:1.6rem;margin:0}
-      p{margin:0;color:var(--muted)}
-      /* tampilkan ikon lebih besar di halaman */
-      .icon-wrap{width:120px;height:120px;display:flex;align-items:center;justify-content:center}
-      svg#alvis-icon{width:96px;height:96px;display:block}
-      /* animasi rotasi lembut */
-      @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
-      svg.spin { animation: spin 6s linear infinite; transform-origin:50% 50%; }
-      .actions{margin-top:12px}
-      a.button{display:inline-block;padding:8px 12px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021427;border-radius:8px;text-decoration:none;font-weight:600}
-      footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
-      pre.snip{background:#071226;color:#cfeff8;padding:8px;border-radius:6px;overflow:auto}
+        :root {
+            --primary: #00d9ff;
+            --secondary: #ff1744;
+            --accent: #7c3aed;
+            --dark-bg: #0a0e27;
+            --darker-bg: #050812;
+            --card-bg: #1a1f3a;
+            --text-primary: #e6eef8;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--darker-bg) 0%, #0f1724 50%, #1a0f2e 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 217, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 0 8px rgba(0, 217, 255, 0.5));
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), #00a8cc);
+            color: var(--darker-bg);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            margin-top: 70px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.15) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-icon {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .icon-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+        }
+
+        .icon-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        svg#alvis-icon {
+            width: 250px;
+            height: 250px;
+            position: relative;
+            z-index: 2;
+            animation: spin 8s linear infinite;
+            filter: drop-shadow(0 0 30px rgba(0, 217, 255, 0.4));
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== PRODUCTS SECTION ===== */
+        section {
+            padding: 80px 40px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 15px 0 20px 0;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.8) 0%, rgba(26, 31, 58, 0.4) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            font-size: 3rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .btn-contact {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: var(--darker-bg);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.6) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .contact-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-icon {
+                margin-top: 40px;
+            }
+
+            .icon-container {
+                width: 200px;
+                height: 200px;
+            }
+
+            svg#alvis-icon {
+                width: 180px;
+                height: 180px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
     </style>
-  </head>
-  <body>
-    <main class="wrap">
-      <section class="card">
-        <div class="icon-wrap">
-          <!-- Inline SVG sama dengan assets/icon.svg; tambahkan class spin untuk animasi -->
-          <svg id="alvis-icon" class="spin" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="6" y="6" width="52" height="52" rx="10" fill="#07183a" />
-            <g id="shapes" transform="translate(12,12)">
-              <rect x="0" y="0" width="40" height="40" rx="8" fill="#07263a" />
-              <g transform="translate(20,20)">
-                <circle cx="0" cy="0" r="12" fill="#06b6d4" opacity="0.95"></circle>
-                <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#7c3aed" transform="rotate(45)"></rect>
-              </g>
-            </g>
-          </svg>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="52" height="52" rx="10" fill="#00d9ff"/>
+                <g transform="translate(12,12)">
+                    <rect x="0" y="0" width="40" height="40" rx="8" fill="#0a0e27"/>
+                    <g transform="translate(20,20)">
+                        <circle cx="0" cy="0" r="12" fill="#00d9ff" opacity="0.95"></circle>
+                        <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#7c3aed" transform="rotate(45)"></rect>
+                    </g>
+                </g>
+            </svg>
+            ALVIS
         </div>
-        <div class="brand">
-          <h1>Alvis Store — Ikon Animasi</h1>
-          <p>Contoh halaman yang menampilkan ikon SVG animasi. Ikon juga diset sebagai favicon (assets/icon.svg).</p>
-          <div class="actions">
-            <a class="button" href="#try">Lihat animasi</a>
-          </div>
-          <footer>
-            Untuk menggunakan ikon di proyek Anda: taruh file assets/icon.svg di server dan tambahkan
-            <pre class="snip"><code>&lt;link rel="icon" href="/assets/icon.svg" type="image/svg+xml"&gt;</code></pre>
-          </footer>
+        <nav>
+            <ul>
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#products" class="nav-link">Produk</a></li>
+                <li><a href="#promo" class="nav-link">Promo</a></li>
+                <li><a href="#contact" class="nav-link">Hubungi</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons">
+            <button class="btn btn-secondary">Masuk</button>
+            <button class="btn btn-primary">Daftar</button>
         </div>
-      </section>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-tag">Selamat Datang</div>
+                <h1 class="hero-title">ALVIS Store</h1>
+                <p class="hero-desc">Toko gaming terpercaya dengan koleksi terlengkap, harga kompetitif, dan layanan pelanggan terbaik. Dapatkan produk favorit Anda sekarang juga!</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('products')">Belanja Sekarang</button>
+                    <button class="btn btn-secondary">Pelajari Lebih</button>
+                </div>
+            </div>
+            <div class="hero-icon">
+                <div class="icon-glow"></div>
+                <div class="icon-container">
+                    <svg id="alvis-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="6" width="52" height="52" rx="10" fill="#07183a"/>
+                        <g transform="translate(12,12)">
+                            <rect x="0" y="0" width="40" height="40" rx="8" fill="#07263a"/>
+                            <g transform="translate(20,20)">
+                                <circle cx="0" cy="0" r="12" fill="#00d9ff" opacity="0.95"></circle>
+                                <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#7c3aed" transform="rotate(45)"></rect>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="products">
+            <div class="section-header">
+                <div class="section-tag">Koleksi</div>
+                <h2 class="section-title">Produk Unggulan</h2>
+                <p class="section-desc">Pilihan terbaik dari berbagai kategori gaming dan teknologi</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🎮</div>
+                    <h3 class="product-name">Gaming Accessories</h3>
+                    <p class="product-desc">Mouse, keyboard, dan headset gaming berkualitas tinggi</p>
+                    <div class="product-price">Mulai Rp 299K</div>
+                    <button class="btn-contact" onclick="contactUs('Gaming Accessories')">Chat Sekarang</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">💻</div>
+                    <h3 class="product-name">Gaming PC Components</h3>
+                    <p class="product-desc">GPU, CPU, RAM dan komponen PC gaming terlengkap</p>
+                    <div class="product-price">Mulai Rp 999K</div>
+                    <button class="btn-contact" onclick="contactUs('Gaming PC Components')">Chat Sekarang</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🎧</div>
+                    <h3 class="product-name">Audio & Sound</h3>
+                    <p class="product-desc">Speaker, headphone, dan soundbar premium</p>
+                    <div class="product-price">Mulai Rp 499K</div>
+                    <button class="btn-contact" onclick="contactUs('Audio & Sound')">Chat Sekarang</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">📱</div>
+                    <h3 class="product-name">Mobile Gaming</h3>
+                    <p class="product-desc">Controller, powerbank, dan aksesori mobile gaming</p>
+                    <div class="product-price">Mulai Rp 149K</div>
+                    <button class="btn-contact" onclick="contactUs('Mobile Gaming')">Chat Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO SECTION -->
+        <section id="promo">
+            <div class="section-header">
+                <div class="section-tag">Penawaran Spesial</div>
+                <h2 class="section-title">Promo Terbaru</h2>
+                <p class="section-desc">Dapatkan diskon dan penawaran eksklusif hanya untuk Anda</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🔥</div>
+                    <h3 class="product-name">Flash Sale Harian</h3>
+                    <p class="product-desc">Diskon hingga 50% untuk produk pilihan setiap hari</p>
+                    <div class="product-price">Hemat Rp 500K+</div>
+                    <button class="btn-contact" onclick="contactUs('Flash Sale')">Info Lebih</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🎁</div>
+                    <h3 class="product-name">Program Loyalitas</h3>
+                    <p class="product-desc">Kumpulkan poin dan tukar dengan hadiah menarik</p>
+                    <div class="product-price">+ Poin Setiap Belanja</div>
+                    <button class="btn-contact" onclick="contactUs('Program Loyalitas')">Daftar Sekarang</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🚚</div>
+                    <h3 class="product-name">Gratis Ongkos Kirim</h3>
+                    <p class="product-desc">Pengiriman gratis untuk pembelian minimum tertentu</p>
+                    <div class="product-price">Min. Rp 100K</div>
+                    <button class="btn-contact" onclick="contactUs('Gratis Ongkos')">Syarat & Ketentuan</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">💳</div>
+                    <h3 class="product-name">Cicilan 0%</h3>
+                    <p class="product-desc">Cicilan tanpa bunga tersedia untuk produk pilihan</p>
+                    <div class="product-price">Hingga 12 Bulan</div>
+                    <button class="btn-contact" onclick="contactUs('Cicilan')">Ajukan Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="contact">
+                <h2 class="contact-title">Hubungi Kami</h2>
+                <p class="contact-desc">Ada pertanyaan? Tim kami siap membantu Anda 24/7</p>
+                <form onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" name="message" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: auto; padding: 12px 40px;">Kirim Pesan</button>
+                </form>
+            </div>
+        </section>
     </main>
-  </body>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <ul>
+                    <li><a href="#about">Sejarah</a></li>
+                    <li><a href="#team">Tim Kami</a></li>
+                    <li><a href="#careers">Karir</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Produk</h3>
+                <ul>
+                    <li><a href="#products">Semua Produk</a></li>
+                    <li><a href="#promo">Promosi</a></li>
+                    <li><a href="#new">Produk Baru</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Dukungan</h3>
+                <ul>
+                    <li><a href="#contact">Hubungi Kami</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#shipping">Pengiriman</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ikuti Kami</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ALVIS Store. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
 </html>
