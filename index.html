@@ -379,6 +379,33 @@
             transform: scale(1.05);
         }
 
+        /* Selected product / next page */
+        #selected {
+            display: none;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(10,14,39,0.7), rgba(12,10,30,0.6));
+            border-top: 1px solid var(--border-color);
+        }
+
+        .selected-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
         /* ===== CONTACT SECTION ===== */
         .contact {
             background: linear-gradient(135deg, rgba(26, 31, 58, 0.6) 0%, rgba(124, 58, 237, 0.1) 100%);
@@ -612,35 +639,68 @@
                 <h2 class="section-title">Produk Unggulan</h2>
                 <p class="section-desc">Pilihan terbaik dari berbagai kategori gaming dan teknologi</p>
             </div>
+
             <div class="products-grid">
-                <div class="product-card">
-                    <div class="product-icon">🎮</div>
-                    <h3 class="product-name">Gaming Accessories</h3>
-                    <p class="product-desc">Mouse, keyboard, dan headset gaming berkualitas tinggi</p>
-                    <div class="product-price">Mulai Rp 299K</div>
-                    <button class="btn-contact" onclick="contactUs('Gaming Accessories')">Chat Sekarang</button>
+                <!-- COC TH11 -->
+                <div class="product-card" onclick="openProduct('COC TH 11','Rp 40.000','/assets/products/coc_th11.jpg','Base lengkap, siap farming/war')">
+                    <img src="/assets/products/coc_th11.jpg" alt="COC TH11" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;">
+                    <h3 class="product-name">COC TH 11</h3>
+                    <p class="product-desc">Base lengkap, siap farming/war</p>
+                    <div class="product-price">Rp 40.000</div>
+                    <button class="btn-contact" onclick="event.stopPropagation(); contactUs('COC TH11 — Rp 40.000')">Chat Sekarang</button>
                 </div>
-                <div class="product-card">
-                    <div class="product-icon">💻</div>
-                    <h3 class="product-name">Gaming PC Components</h3>
-                    <p class="product-desc">GPU, CPU, RAM dan komponen PC gaming terlengkap</p>
-                    <div class="product-price">Mulai Rp 999K</div>
-                    <button class="btn-contact" onclick="contactUs('Gaming PC Components')">Chat Sekarang</button>
+
+                <!-- COC TH12 -->
+                <div class="product-card" onclick="openProduct('COC TH 12','Rp 70.000','/assets/products/coc_th12.jpg','Base lengkap, upgrade level tinggi')">
+                    <img src="/assets/products/coc_th12.jpg" alt="COC TH12" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;">
+                    <h3 class="product-name">COC TH 12</h3>
+                    <p class="product-desc">Base lengkap, upgrade level tinggi</p>
+                    <div class="product-price">Rp 70.000</div>
+                    <button class="btn-contact" onclick="event.stopPropagation(); contactUs('COC TH12 — Rp 70.000')">Chat Sekarang</button>
                 </div>
-                <div class="product-card">
-                    <div class="product-icon">🎧</div>
-                    <h3 class="product-name">Audio & Sound</h3>
-                    <p class="product-desc">Speaker, headphone, dan soundbar premium</p>
-                    <div class="product-price">Mulai Rp 499K</div>
-                    <button class="btn-contact" onclick="contactUs('Audio & Sound')">Chat Sekarang</button>
+
+                <!-- COC TH14 -->
+                <div class="product-card" onclick="openProduct('COC TH 14','Rp 120.000','/assets/products/coc_th14.jpg','Akun TH14 lengkap, battle-ready')">
+                    <img src="/assets/products/coc_th14.jpg" alt="COC TH14" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;">
+                    <h3 class="product-name">COC TH 14</h3>
+                    <p class="product-desc">Akun TH14 lengkap, battle-ready</p>
+                    <div class="product-price">Rp 120.000</div>
+                    <button class="btn-contact" onclick="event.stopPropagation(); contactUs('COC TH14 — Rp 120.000')">Chat Sekarang</button>
                 </div>
-                <div class="product-card">
-                    <div class="product-icon">📱</div>
-                    <h3 class="product-name">Mobile Gaming</h3>
-                    <p class="product-desc">Controller, powerbank, dan aksesori mobile gaming</p>
-                    <div class="product-price">Mulai Rp 149K</div>
-                    <button class="btn-contact" onclick="contactUs('Mobile Gaming')">Chat Sekarang</button>
+
+                <!-- POINT BLANK: M1-M3 -->
+                <div class="product-card" onclick="openProduct('Point Blank: M1 - M3','Rp 30.000 - Rp 400.000','/assets/products/pb_m_range.jpg','Pilihan item/akun M1 sampai M3')">
+                    <img src="/assets/products/pb_m_range.jpg" alt="Point Blank M1-M3" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;">
+                    <h3 class="product-name">Point Blank: M1 - M3</h3>
+                    <p class="product-desc">Pilihan item/akun M1 sampai M3</p>
+                    <div class="product-price">Rp 30.000 - Rp 400.000</div>
+                    <button class="btn-contact" onclick="event.stopPropagation(); contactUs('Point Blank M1-M3 — Rp 30K-400K')">Chat Sekarang</button>
                 </div>
+
+                <!-- POINT BLANK: BINTANG 1-5 -->
+                <div class="product-card" onclick="openProduct('Point Blank: BINTANG 1 - 5','Rp 80.000 - Rp 3.000.000','/assets/products/pb_bintang_range.jpg','Akun / rank Bintang 1 sampai 5')">
+                    <img src="/assets/products/pb_bintang_range.jpg" alt="Point Blank Bintang 1-5" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:16px;">
+                    <h3 class="product-name">Point Blank: BINTANG 1 - 5</h3>
+                    <p class="product-desc">Akun / rank Bintang 1 sampai 5</p>
+                    <div class="product-price">Rp 80.000 - Rp 3.000.000</div>
+                    <button class="btn-contact" onclick="event.stopPropagation(); contactUs('Point Blank Bintang 1-5 — Rp 80K-3JT')">Chat Sekarang</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SELECTED / NEXT PAGE -->
+        <section id="selected">
+            <div class="section-header">
+                <div class="section-tag">Keranjang / Pilihan</div>
+                <h2 class="section-title">Item Terpilih</h2>
+                <p class="section-desc">Item yang Anda pilih akan muncul di sini. Klik kembali untuk memilih lagi.</p>
+            </div>
+            <div class="selected-grid" id="selected-grid">
+                <!-- New cards will be inserted here -->
+            </div>
+            <div style="text-align:center; margin-top:20px;">
+                <button class="back-btn" onclick="backToProducts()">Kembali ke Produk</button>
             </div>
         </section>
 
